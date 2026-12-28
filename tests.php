@@ -48,6 +48,24 @@ check('invalid number', false, BdPhone::isValid('12345'));
 check('formats as E.164', '+8801912345678', BdPhone::toInternational('01912-345678'));
 check('invalid number has no E.164 form', null, BdPhone::toInternational('12345'));
 
+// originalOperator()
+$operators = [
+    '013' => 'Grameenphone',
+    '014' => 'Banglalink',
+    '015' => 'Teletalk',
+    '016' => 'Airtel',
+    '017' => 'Grameenphone',
+    '018' => 'Robi',
+    '019' => 'Banglalink',
+];
+
+foreach ($operators as $prefix => $operator) {
+    check("{$prefix} belongs to {$operator}", $operator, BdPhone::originalOperator($prefix . '12345678'));
+}
+
+check('finds the operator behind +880', 'Robi', BdPhone::originalOperator('+880 1812-345678'));
+check('invalid number has no operator', null, BdPhone::originalOperator('12345'));
+
 echo "\n", $total - $failures, " of {$total} checks passed\n";
 
 exit($failures === 0 ? 0 : 1);
