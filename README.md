@@ -21,6 +21,7 @@ require 'BdPhone.php';
 BdPhone::normalize('+880 1712-345678');  // '01712345678'
 BdPhone::isValid('12345');               // false
 BdPhone::toInternational('01712345678'); // '+8801712345678'
+BdPhone::originalOperator('01712345678'); // 'Grameenphone'
 ```
 
 | Method | Returns |
@@ -28,6 +29,10 @@ BdPhone::toInternational('01712345678'); // '+8801712345678'
 | `normalize(string $input)` | The 11-digit national number, or `null` if invalid |
 | `isValid(string $input)` | `true` or `false` |
 | `toInternational(string $input)` | The number in E.164 format, or `null` if invalid |
+| `originalOperator(string $input)` | The operator that first issued the number, or `null` if invalid |
+
+People in Bangladesh can switch operator and keep their number, so
+`originalOperator()` does not prove which operator serves a number today.
 
 ## Tests
 

@@ -13,6 +13,17 @@ final class BdPhone
     /** National format: 01, an operator digit from 3 to 9, then 8 digits. */
     private const NATIONAL_PATTERN = '/^01[3-9][0-9]{8}$/D';
 
+    /** Operator that each prefix was first issued to. */
+    private const OPERATORS = [
+        '013' => 'Grameenphone',
+        '014' => 'Banglalink',
+        '015' => 'Teletalk',
+        '016' => 'Airtel',
+        '017' => 'Grameenphone',
+        '018' => 'Robi',
+        '019' => 'Banglalink',
+    ];
+
     /**
      * Returns the 11-digit national number, or null when the input is not
      * a valid Bangladeshi mobile number.
@@ -42,5 +53,19 @@ final class BdPhone
         $number = self::normalize($input);
 
         return $number === null ? null : '+88' . $number;
+    }
+
+    /**
+     * Returns the operator the number was first issued by, or null when the
+     * input is not valid.
+     *
+     * Subscribers can switch operator and keep their number, so this is not
+     * proof of the operator that serves the number today.
+     */
+    public static function originalOperator(string $input): ?string
+    {
+        $number = self::normalize($input);
+
+        return $number === null ? null : self::OPERATORS[substr($number, 0, 3)];
     }
 }
